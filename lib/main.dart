@@ -24,18 +24,65 @@ class MyApp extends StatelessWidget {
 
 class MyHomePage extends StatelessWidget {
   final String title;
-  const MyHomePage({super.key, required this.title});  
 
+  MyHomePage({super.key, required this.title});
+  final _username = TextEditingController();
+  final _password = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        // The title text which will be shown on the action bar
-        title: Text(title),
-      ),
-      body: Center(
-        child: Text(
-          'Hello, World!',
+      backgroundColor: Colors.lightBlue,
+      body: Padding(
+        padding: const EdgeInsets.all(10),
+        child: Container(
+          decoration: BoxDecoration(
+            color: Colors.white30,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                'กรอกชื่อผู้ใช้งาน',
+                style: TextStyle(
+                  color: Color(0xff030202),
+                  fontSize: 20,
+                ),
+              ),
+              TextField(
+                controller: _username,
+                decoration: InputDecoration(
+                  border: OutlineInputBorder(),
+                  hintText: 'กรอกชื่อผู้ใช้ที่นี่',
+                ),
+              ),
+              Text(
+                'กรอกรหัสผู้ใช้งาน',
+                style: TextStyle(
+                  backgroundColor: Colors.lightGreen,
+                  fontSize: 20,
+                ),
+              ),
+              TextField(
+                controller: _password,
+                decoration: InputDecoration(
+                  border: OutlineInputBorder(),
+                  hintText: 'กรอกรหัส',
+                ),
+              ),
+              SizedBox(height: 20),
+              Center(
+                child: ElevatedButton(
+                  onPressed: () {
+                    String user = _username.text;
+                    String pass = _password.text;
+                    print("ชื่อผู้ใช้: $user | รหัสผ่าน: $pass");
+                  },
+                  child: Text("เข้าสู่ระบบ"),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
